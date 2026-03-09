@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوفنغ هومز - رعاية فاخرة لحيوانك الأليف</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #f39c12;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-right: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: #666;
+        }
+
+        /* Packages Section */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .package-card.popular {
+            border: 3px solid #f39c12;
+            transform: scale(1.05);
+        }
+
+        .package-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #f39c12;
+            color: white;
+            padding: 0.5rem 3rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .package-card.popular .package-header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-price {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .package-price span {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+
+        .package-features {
+            padding: 2rem;
+        }
+
+        .package-features ul {
+            list-style: none;
+        }
+
+        .package-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .package-features li::before {
+            content: "✓";
+            color: #27ae60;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .package-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .package-btn:hover {
+            background: #34495e;
+        }
+
+        .package-card.popular .package-btn {
+            background: #f39c12;
+        }
+
+        .package-card.popular .package-btn:hover {
+            background: #e67e22;
+        }
+
+        /* Custom Package */
+        .custom-package {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+
+        .custom-package h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .custom-package p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Grooming Section */
+        .grooming-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .grooming-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+        }
+
+        .grooming-services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .grooming-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grooming-item h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Veterinary Section */
+        .vet-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vet-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .vet-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .grooming-content {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.popular {
+                transform: scale(1);
+            }
+
+            .package-card.popular:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🐕 لوفنغ هومز</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#packages">الباقات</a></li>
+                <li><a href="#grooming">الحلاقة</a></li>
+                <li><a href="#veterinary">البيطرية</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>لوفنغ هومز</h1>
+            <p>رعاية فاخرة وحصرية لحيوانك الأليف</p>
+            <a href="#packages" class="btn">احجز الآن</a>
+            <a href="#about" class="btn btn-outline">اعرف المزيد</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title">من نحن</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h2>نحن نوفر أفضل رعاية لحيوانك الأليف</h2>
+                <p>في لوفنغ هومز، نؤمن بأن حيوانك الأليف يستحق أفضل رعاية ممكنة. نحن نقدم بيئة آمنة ومريحة وممتعة لكل ضيفنا ذو أربعة أرجل.</p>
+                <p>فريقنا مكون من محبين للحيوانات مدربين تدريباً عالياً، يضمنون سلامة وسعادة حيوانك الأليف طوال فترة إقامته.</p>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">500+</div>
+                        <div>حيوان أليف سعيد</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">5+</div>
+                        <div>سنوات خبرة</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 400px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 8rem; color: white;">
+                🐾
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <h2 class="section-title">خدماتنا</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏨</div>
+                <h3>الإقامة</h3>
+                <p>غرف مريحة ومجهزة بأحدث وسائل الراحة لكل حيوان أليف</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚶</div>
+                <h3>المشايات</h3>
+                <p>مشيات منتظمة في مناطق آمنة وحدائق خضراء</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎾</div>
+                <h3>الترفيه</h3>
+                <p>منطقة لعب داخلية وخارجية مع ألعاب تفاعلية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🍖</div>
+                <h3>التغذية</h3>
+                <p>وجبات مغذية ومتوازنة حسب احتياجات كل حيوان</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💊</div>
+                <h3>العناية الطبية</h3>
+                <p>إشراف طبي متواصل وأدوية عند الحاجة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📸</div>
+                <h3>التحديثات</h3>
+                <p>صور ومقاطع فيديو يومية لحيوانك الأليف</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="section">
+        <h2 class="section-title">باقاتنا</h2>
+        
+        <!-- Daily Package -->
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-header">
+                    <div class="package-name">الباقة اليومية</div>
+                    <div class="package-price">35$<span>/يوم</span></div>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li>مشيتان يومياً</li>
+                        <li>منطقة اللعب الخارجية</li>
+                        <li>مسار للجري</li>
+                        <li>منطقة حفر الرمل</li>
+                        <li>تغذية يومية</li>
+                        <li>فراش مريح</li>
+                    </ul>
+                    <button class="package-btn">احجز الآن</button>
+                </div>
+            </div>
+
+            <!-- Classic Package -->
+            <div class="package-card popular">
+                <div class="popular-badge">الأكثر شعبية</div>
+                <div class="package-header">
+                    <div class="package-name">الباقة الكلاسيكية</div>
+                    <div class="package-price">55$<span>/يوم</span></div>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li>3 مشيات يومياً</li>
+                        <li>منطقة اللعب الداخلية</li>
+                        <li>منطقة الاسترخاء</li>
+                        <li>جلسة حلاقة وتنظيف</li>
+                        <li>فراش متميز</li>
+                        <li>صور تقدم يومية</li>
+                        <li>تحديثات من المشرف</li>
+                    </ul>
+                    <button class="package-btn">احجز الآن</button>
+                </div>
+            </div>
+
+            <!-- Premium Package -->
+            <div class="package-card">
+                <div class="package-header">
+                    <div class="package-name">الباقة المميزة</div>
+                    <div class="package-price">85$<span>/يوم</span></div>
+                </div>
+                <div class="package-features">
+                    <ul>
+                        <li>4 مشيات يومياً</li>
+                        <li>منطقة عشبية خاصة</li>
+                        <li>صور وفيديوهات يومية</li>
+                        <li>مكافآت خاصة</li>
+                        <li>جناح فاخر</li>
+                        <li>اهتمام فردي 24/7</li>
+                        <li>تمشية في الغابة</li>
+                    </ul>
+                    <button class="package-btn">احجز الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Package -->
+        <div class="custom-package">
+            <h3>باقات مخصصة</h3>
+            <p>هل يحتاج حيوانك الأليف رعاية خاصة؟ نحن نقدم باقات مخصصة للإقامات الطويلة أو الحيوانات الأليفة ذات الاحتياجات الخاصة. تواصل معنا لتصميم الباقة المثالية.</p>
+            <a href="#contact" class="btn">اطلب باقة مخصصة</a>
+        </div>
+    </section>
+
+    <!-- Grooming Section -->
+    <section id="grooming" class="section">
+        <h2 class="section-title">صالة الحلاقة</h2>
+        <div class="grooming-content">
+            <div class="grooming-image">✂️</div>
+            <div class="grooming-text">
+                <h2>حلاقة وتنظيف احترافية</h2>
+                <p>نقدم خدمات حلاقة وتنظيف كاملة لحيوانك الأليف باستخدام أفضل المنتجات الطبيعية الآمنة على بشرتهم.</p>
+                <div class="grooming-services">
+                    <div class="grooming-item">
+                        <h4>✂️ قص الشعر</h4>
+                        <p>قص احترافي بأنماط متعددة</p>
+                    </div>
+                    <div class="grooming-item">
+                        <h4>🛁 الاستحمام</h4>
+                        <p>استحمام مع شامبوهات طبيعية</p>
+                    </div>
+                    <div class="grooming-item">
+                        <h4>💅 تقليم الأظافر</h4>
+                        <p>تقليم آمن ومريح</p>
+                    </div>
+                    <div class="grooming-item">
+                        <h4>👂 تنظيف الأذن</h4>
+                        <p>تنظيف وتطهير الأذن</p>
+                    </div>
+                    <div class="grooming-item">
+                        <h4>🦷 تنظيف الأسنان</h4>
+                        <p>تنظيف أسنان وتieger</p>
+                    </div>
+                    <div class="grooming-item">
+                        <h4>🎨 التلوين</h4>
+                        <p>تلوين آمن وغير ضار</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Veterinary Section -->
+    <section id="veterinary" class="section">
+        <h2 class="section-title">الخدمة البيطرية</h2>
+        <div class="vet-features">
+            <div class="vet-card">
+                <div class="vet-icon">🩺</div>
+                <h3>فحص شامل</h3>
+                <p>فحص طبي كامل عند الوصول</p>
+            </div>
+            <div class="vet-card">
+                <div class="vet-icon">💊</div>
+                <h3>إعطاء الأدوية</h3>
+                <p>إعطاء الأدوية في مواعيدها</p>
+            </div>
+            <div class="vet-card">
+                <div class="vet-icon">🏥</div>
+                <h3>رعاية طارئة</h3>
+                <p>استجابة سريعة للحالات الطارئة</p>
+            </div>
+            <div class="vet-card">
+                <div class="vet-icon">📋</div>
+                <h3>سجل طبي</h3>
+                <p>توثيق كامل للحالة الصحية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title">اتصل بنا</h2>
+        <div class="contact-form">
+            <form>
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" placeholder="أدخل اسمك">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" placeholder="أدخل رقم هاتفك">
+                </div>
+                <div class="form-group">
+                    <label>نوع الحيوان الأليف</label>
+                    <select>
+                        <option>كلب</option>
+                        <option>قط</option>
+                        <option>أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الرسالة</label>
+                    <textarea rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">إرسال</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>لوفنغ هومز - رعاية فاخرة لحيوانك الأليف © 2024</p>
+    </footer>
+</body>
+</html>
+
